@@ -15,7 +15,7 @@
     if ('serviceWorker' in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
     if ('caches' in window) for (const k of await caches.keys()) await caches.delete(k);
   } catch (e) { /* on redirige quand même */ }
-  location.replace('https://biji.valentin.auclerc.fr/');
+  location.replace('https://biji.valentin.auclerc.fr/' + location.hash); // garde le lien vers un cours
 })();
 </script>
 </head>
