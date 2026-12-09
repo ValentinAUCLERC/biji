@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bǐjì a déménagé</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://biji.valentin.auclerc.fr/">
+<meta http-equiv="refresh" content="2;url=https://biji.valentin.auclerc.fr/">
+<style>body{font:18px/1.5 system-ui,sans-serif;background:#f4eee2;color:#2b2622;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#c8382b}</style>
+<script>
+// ancienne adresse : retire l'appli hors ligne installée ici (service worker + caches) puis redirige
+(async () => {
+  try {
+    if ('serviceWorker' in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    if ('caches' in window) for (const k of await caches.keys()) await caches.delete(k);
+  } catch (e) { /* on redirige quand même */ }
+  location.replace('https://biji.valentin.auclerc.fr/');
+})();
+</script>
+</head>
+<body>
+<p>Bǐjì 笔记 a déménagé : <a href="https://biji.valentin.auclerc.fr/">biji.valentin.auclerc.fr</a></p>
+</body>
+</html>
